@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>İyi ki doğdun Deniz</title>
+
+<style>
+body {
+  margin:0;
+  background:black;
+  color:white;
+  font-family:sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  text-align:center;
+  overflow:hidden;
+}
+
+h1 {
+  font-size:40px;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from {text-shadow: 0 0 10px white;}
+  to {text-shadow: 0 0 30px pink;}
+}
+
+.confetti {
+  position:absolute;
+  width:10px;
+  height:10px;
+  background:red;
+  animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+  0% {transform: translateY(-100vh);}
+  100% {transform: translateY(100vh);}
+}
+</style>
+
+</head>
+
+<body>
+
+<div>
+<h1>🎉 İyi ki doğdun Deniz! 🎉</h1>
+<p>Kardeşim, iyi ki varsın. Seni seviyorum ❤️</p>
+<button onclick="playMusic()">Müziği Başlat 🎵</button>
+</div>
+
+<audio id="music" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<script>
+function playMusic(){
+  document.getElementById("music").play();
+}
+
+for(let i=0;i<50;i++){
+  let c=document.createElement("div");
+  c.className="confetti";
+  c.style.left=Math.random()*100+"vw";
+  c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+  c.style.animationDuration=(Math.random()*3+2)+"s";
+  document.body.appendChild(c);
+}
+</script>
+
+</body>
+</html>
